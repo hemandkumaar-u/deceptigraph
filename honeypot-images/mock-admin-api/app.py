@@ -31,6 +31,15 @@ class AdminTrapHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
+    def _attacker_ip(self) -> str:
+        cf_ip = self.headers.get("CF-Connecting-IP", "").strip()
+        if cf_ip:
+            return cf_ip
+        forwarded = self.headers.get("X-Forwarded-For", "").strip()
+        if forwarded:
+            return forwarded.split(",")[0].strip()
+        return self.client_address[0]
+
     def _handle(self) -> None:
         length = int(self.headers.get("Content-Length", "0") or "0")
         body_raw = self.rfile.read(min(length, 4096)).decode("utf-8", errors="replace") if length > 0 else ""
@@ -50,7 +59,7 @@ class AdminTrapHandler(BaseHTTPRequestHandler):
             except json.JSONDecodeError:
                 pass
         payload = f"{self.command} {self.path} {body_raw}".strip()
-        emit_event(self.client_address[0], creds, payload, severity)
+        emit_event(self._attacker_ip(), creds, payload, severity)
         self._respond(401, {"error": "unauthorized", "realm": "corp-admin-api"})
 
     def do_GET(self) -> None:
