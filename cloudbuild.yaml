@@ -1,0 +1,11 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-f"
+      - "crates/inference-api/Dockerfile"
+      - "-t"
+      - "gcr.io/$PROJECT_ID/deceptigraph-api:latest"
+      - "."
+images:
+  - "gcr.io/$PROJECT_ID/deceptigraph-api:latest"

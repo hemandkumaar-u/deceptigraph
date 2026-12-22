@@ -1,0 +1,9 @@
+.git/
+target/
+node_modules/
+frontend/
+ml-trainer/artifacts/
+__pycache__/
+.env
+.env.*
+*.log
