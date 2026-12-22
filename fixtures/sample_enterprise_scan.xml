@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nmaprun scanner="nmap" args="nmap -sV -O --script vulners 10.10.0.0/16" start="1734860000" version="7.95">
+  <host starttime="1734860001" endtime="1734860015">
+    <status state="up" reason="syn-ack"/>
+    <address addr="10.10.1.10" addrtype="ipv4"/>
+    <hostnames>
+      <hostname name="edge-gw-01.corp.local" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack"/>
+        <service name="ssh" product="OpenSSH" version="8.4p1"/>
+        <script id="vulners" output="CVE-2023-38408 9.8 https://vulners.com/cve/CVE-2023-38408"/>
+      </port>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack"/>
+        <service name="https" product="nginx" version="1.24.0"/>
+      </port>
+      <port protocol="tcp" portid="8080">
+        <state state="open" reason="syn-ack"/>
+        <service name="http-proxy" product="Envoy" version="1.27"/>
+        <script id="vulners" output="CVE-2023-44487 7.5 https://vulners.com/cve/CVE-2023-44487"/>
+      </port>
+    </ports>
+  </host>
+  <host starttime="1734860016" endtime="1734860030">
+    <status state="up" reason="syn-ack"/>
+    <address addr="10.10.1.25" addrtype="ipv4"/>
+    <hostnames>
+      <hostname name="vpn-portal-02.corp.local" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="443">
+        <state state="open" reason="syn-ack"/>
+        <service name="https" product="OpenSSL VPN" version="3.0.7"/>
+        <script id="vulners" output="CVE-2023-34362 9.1 https://vulners.com/cve/CVE-2023-34362"/>
+      </port>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack"/>
+        <service name="ssh" product="OpenSSH" version="8.9p1"/>
+      </port>
+    </ports>
+  </host>
+  <host starttime="1734860031" endtime="1734860045">
+    <status state="up" reason="syn-ack"/>
+    <address addr="10.10.10.14" addrtype="ipv4"/>
+    <hostnames>
+      <hostname name="dev-wkst-14.corp.local" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack"/>
+        <service name="ssh" product="OpenSSH" version="8.2p1"/>
+        <script id="vulners" output="CVE-2021-41617 7.0 https://vulners.com/cve/CVE-2021-41617"/>
+      </port>
+      <port protocol="tcp" portid="445">
+        <state state="open" reason="syn-ack"/>
+        <service name="microsoft-ds" product="Samba" version="4.13"/>
+      </port>
+      <port protocol="tcp" portid="3389">
+        <state state="open" reason="syn-ack"/>
+        <service name="ms-wbt-server" product="xrdp" version="0.9.17"/>
+      </port>
+    </ports>
+  </host>
+  <host starttime="1734860046" endtime="1734860060">
+    <status state="up" reason="syn-ack"/>
+    <address addr="10.10.20.5" addrtype="ipv4"/>
+    <hostnames>
+      <hostname name="bastion-jump-01.corp.local" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack"/>
+        <service name="ssh" product="OpenSSH" version="7.9p1"/>
+        <script id="vulners" output="CVE-2024-6387 8.1 https://vulners.com/cve/CVE-2024-6387"/>
+      </port>
+      <port protocol="tcp" portid="8080">
+        <state state="open" reason="syn-ack"/>
+        <service name="http" product="AdminConsole" version="2.4"/>
+        <script id="vulners" output="CVE-2023-29017 8.8 https://vulners.com/cve/CVE-2023-29017"/>
+      </port>
+      <port protocol="tcp" portid="2375">
+        <state state="open" reason="syn-ack"/>
+        <service name="docker" product="Docker API" version="24.0"/>
+      </port>
+    </ports>
+  </host>
+  <host starttime="1734860061" endtime="1734860075">
+    <status state="up" reason="syn-ack"/>
+    <address addr="10.10.20.19" addrtype="ipv4"/>
+    <hostnames>
+      <hostname name="admin-api-01.corp.local" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="8080">
+        <state state="open" reason="syn-ack"/>
+        <service name="http" product="FastAPI" version="0.99"/>
+        <script id="vulners" output="CVE-2023-46604 9.6 https://vulners.com/cve/CVE-2023-46604"/>
+      </port>
+      <port protocol="tcp" portid="8443">
+        <state state="open" reason="syn-ack"/>
+        <service name="https" product="Kong Admin" version="3.2"/>
+      </port>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack"/>
+        <service name="ssh" product="OpenSSH" version="8.4p1"/>
+      </port>
+    </ports>
+  </host>
+  <host starttime="1734860076" endtime="1734860090">
+    <status state="up" reason="syn-ack"/>
+    <address addr="10.10.30.10" addrtype="ipv4"/>
+    <hostnames>
+      <hostname name="vault-core-01.corp.local" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="8200">
+        <state state="open" reason="syn-ack"/>
+        <service name="https" product="HashiCorp Vault" version="1.14"/>
+      </port>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack"/>
+        <service name="ssh" product="OpenSSH" version="9.0p1"/>
+      </port>
+    </ports>
+  </host>
+  <host starttime="1734860091" endtime="1734860105">
+    <status state="up" reason="syn-ack"/>
+    <address addr="10.10.30.50" addrtype="ipv4"/>
+    <hostnames>
+      <hostname name="prod-postgres-db.corp.local" type="PTR"/>
+    </hostnames>
+    <ports>
+      <port protocol="tcp" portid="5432">
+        <state state="open" reason="syn-ack"/>
+        <service name="postgresql" product="PostgreSQL" version="15.3"/>
+        <script id="vulners" output="CVE-2023-39417 8.8 https://vulners.com/cve/CVE-2023-39417"/>
+      </port>
+      <port protocol="tcp" portid="22">
+        <state state="open" reason="syn-ack"/>
+        <service name="ssh" product="OpenSSH" version="8.9p1"/>
+      </port>
+    </ports>
+  </host>
+  <runstats>
+    <finished time="1734860106" timestr="Tue Dec 22 05:35:06 2026" exit="success"/>
+  </runstats>
+</nmaprun>
