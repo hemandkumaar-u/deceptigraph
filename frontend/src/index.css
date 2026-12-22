@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dg-bg: #f3f6fb;
+  --dg-surface-bg: rgba(255, 255, 255, 0.94);
+  --dg-surface-border: #e2e8f0;
+  --dg-surface-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -8px rgba(15, 23, 42, 0.06);
+  --dg-canvas-bg: #f8fafc;
+  --dg-card-bg: #ffffff;
+  --dg-card-border: #d7e0ec;
+  --dg-card-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --dg-input-bg: #f8fafc;
+  --dg-input-border: #cbd5e1;
+  --dg-ctrl-bg: rgba(255, 255, 255, 0.96);
+  --dg-ctrl-fg: #334155;
+  --dg-ctrl-hover: #f1f5f9;
+  --dg-ctrl-border: #e2e8f0;
+}
+
+html.dark {
+  --dg-bg: #080f1c;
+  --dg-surface-bg: #0b1424;
+  --dg-surface-border: rgba(148, 163, 184, 0.16);
+  --dg-surface-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --dg-canvas-bg: #091321;
+  --dg-card-bg: #141f31;
+  --dg-card-border: #2e3d54;
+  --dg-card-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --dg-input-bg: #101b2e;
+  --dg-input-border: rgba(148, 163, 184, 0.22);
+  --dg-ctrl-bg: #101b2e;
+  --dg-ctrl-fg: #cbd5e1;
+  --dg-ctrl-hover: #1e2d45;
+  --dg-ctrl-border: rgba(148, 163, 184, 0.16);
+}
+
+@layer base {
+  body {
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    background-color: var(--dg-bg);
+    transition: background-color 200ms ease;
+  }
+}
+
+.dg-surface {
+  background: var(--dg-surface-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--dg-surface-border);
+  box-shadow: var(--dg-surface-shadow);
+}
+
+.dg-card {
+  background: var(--dg-card-bg);
+  border: 1.5px solid var(--dg-card-border);
+  box-shadow: var(--dg-card-shadow);
+}
+
+.dg-input {
+  background: var(--dg-input-bg);
+  border: 1px solid var(--dg-input-border);
+}
+
+.dg-input:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+.react-flow__node-default {
+  width: auto !important;
+  background: var(--dg-card-bg) !important;
+  border: 1.5px solid var(--dg-card-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--dg-card-shadow) !important;
+  color: inherit !important;
+  padding: 10px 14px !important;
+}
+
+.react-flow__node-default.selected,
+.react-flow__node-default:hover {
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.35), var(--dg-card-shadow) !important;
+}
+
+.react-flow__node-default.dg-node-jump {
+  background: #ecfeff !important;
+  border-color: #06b6d4 !important;
+  box-shadow: 0 0 18px rgba(6, 182, 212, 0.16) !important;
+}
+
+html.dark .react-flow__node-default.dg-node-jump {
+  background: #0f2438 !important;
+  border-color: #22d3ee !important;
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.28) !important;
+}
+
+.react-flow__node-default.dg-node-crown {
+  background: #fff1f2 !important;
+  border-color: #f43f5e !important;
+  box-shadow: 0 0 18px rgba(244, 63, 94, 0.16) !important;
+}
+
+html.dark .react-flow__node-default.dg-node-crown {
+  background: #261322 !important;
+  border-color: #fb7185 !important;
+  box-shadow: 0 0 24px rgba(244, 63, 94, 0.3) !important;
+}
+
+.react-flow__handle {
+  background: #64748b !important;
+  border: 2px solid var(--dg-card-bg) !important;
+  width: 8px !important;
+  height: 8px !important;
+}
+
+html.dark .react-flow__handle {
+  background: #94a3b8 !important;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow__controls {
+  display: flex !important;
+  flex-direction: row !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--dg-surface-border) !important;
+  background: var(--dg-ctrl-bg) !important;
+  box-shadow: var(--dg-surface-shadow) !important;
+}
+
+.react-flow__controls button {
+  background-color: transparent !important;
+  border: none !important;
+  border-right: 1px solid var(--dg-ctrl-border) !important;
+  color: var(--dg-ctrl-fg) !important;
+  width: 30px !important;
+  height: 30px !important;
+}
+
+.react-flow__controls button:last-child {
+  border-right: none !important;
+}
+
+.react-flow__controls button:hover {
+  background-color: var(--dg-ctrl-hover);
+}
