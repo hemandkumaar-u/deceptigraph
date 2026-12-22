@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://deceptigraph-api-PLACEHOLDER.a.run.app/api/:path*"
+      "destination": "https://deceptigraph-api-408809430803.us-central1.run.app/api/:path*"
     },
     {
       "source": "/(.*)",
