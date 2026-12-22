@@ -1,0 +1,15 @@
+target/
+node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+.env
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+ml-trainer/artifacts/
+crates/inference-api/artifacts/*.onnx
+!crates/inference-api/artifacts/.gitkeep
+*.log
+.DS_Store
